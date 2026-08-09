@@ -19,7 +19,8 @@ const transactionSchema = new mongoose.Schema({
         default: 'other',
     },
     month: {
-        type: Number,
+        type: String,
+        enum: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
         required: true,
     },
     isIncome: {
