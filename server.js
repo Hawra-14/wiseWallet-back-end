@@ -9,6 +9,7 @@ const PORT = process.env.PORT ? process.env.PORT : "3000"
 
 const authCtrl = require('./controllers/auth')
 const usersCtrl = require('./controllers/users')
+const transactionCtrl = require('./controllers/transactions')
 
 const verifyToken = require('./middleware/verify-token')
 
@@ -30,6 +31,14 @@ app.post('/auth/sign-in', authCtrl.signIn)
 
 app.get('/users', verifyToken, usersCtrl.index)
 
+app.post('/transactions', verifyToken, transactionCtrl.create)
+app.get('/transactions', verifyToken, transactionCtrl.index)
+app.get('/transactions/:transactionId', verifyToken, transactionCtrl.show)
+app.put('/transactions/:transactionId', verifyToken, transactionCtrl.update)
+app.delete('/transactions/:transactionId', verifyToken, transactionCtrl.deleteTransaction)
+
+
+
 app.listen(PORT, () => {
-  console.log(`The express app is ready on port ${PORT}! 😀`)
+  console.log(`The express app is ready on port ${PORT}! 💸`)
 })
