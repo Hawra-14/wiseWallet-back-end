@@ -10,6 +10,7 @@ const PORT = process.env.PORT ? process.env.PORT : "3000"
 const authCtrl = require('./controllers/auth')
 const usersCtrl = require('./controllers/users')
 const transactionCtrl = require('./controllers/transactions')
+const budgetCtrl = require('./controllers/budget-controller')
 
 const verifyToken = require('./middleware/verify-token')
 
@@ -36,6 +37,9 @@ app.get('/transactions', verifyToken, transactionCtrl.index)
 app.get('/transactions/:transactionId', verifyToken, transactionCtrl.show)
 app.put('/transactions/:transactionId', verifyToken, transactionCtrl.update)
 app.delete('/transactions/:transactionId', verifyToken, transactionCtrl.deleteTransaction)
+
+// Budget Routes
+app.post('/budget', verifyToken , budgetCtrl.create)
 
 
 
