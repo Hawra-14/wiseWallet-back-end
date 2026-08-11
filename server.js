@@ -39,11 +39,11 @@ app.put('/transactions/:transactionId', verifyToken, transactionCtrl.update)
 app.delete('/transactions/:transactionId', verifyToken, transactionCtrl.deleteTransaction)
 
 // Budget Routes
-app.post('/budget', verifyToken , budgetCtrl.create)
-app.get('/budget', verifyToken, budgetCtrl.index)
-app.get('/budget/:budgetId', verifyToken, budgetCtrl.show)
-app.put('/budget/:budgetId', verifyToken, budgetCtrl.update)
-app.delete('/budget/:budgetId', verifyToken, budgetCtrl.deleteBudget)
+app.post('/budgets', verifyToken , budgetCtrl.create)
+app.get('/budgets', verifyToken, budgetCtrl.index)
+app.get('/budgets/:budgetId', verifyToken, budgetCtrl.show)
+app.put('/budgets/:budgetId', verifyToken, budgetCtrl.update)
+app.delete('/budgets/:budgetId', verifyToken, budgetCtrl.deleteBudget)
 
 
 app.listen(PORT, () => {

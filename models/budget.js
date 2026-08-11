@@ -15,6 +15,13 @@ const budgetSchema = new mongoose.Schema(
         enum: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
       // required: true,
     },
+    description: {
+      type: String,
+    } ,
+    category: {
+      type: String,
+      enum: ['travel', 'house renovation', 'study', 'others'],
+    },
     userId: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",
