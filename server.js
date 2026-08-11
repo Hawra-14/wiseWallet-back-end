@@ -40,7 +40,10 @@ app.delete('/transactions/:transactionId', verifyToken, transactionCtrl.deleteTr
 
 // Budget Routes
 app.post('/budget', verifyToken , budgetCtrl.create)
-
+app.get('/budget', verifyToken, budgetCtrl.index)
+app.get('/budget/:budgetId', verifyToken, budgetCtrl.show)
+app.put('/budget/:budgetId', verifyToken, budgetCtrl.update)
+app.delete('/budget/:budgetId', verifyToken, budgetCtrl.deleteBudget)
 
 
 app.listen(PORT, () => {
