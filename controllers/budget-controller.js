@@ -5,7 +5,7 @@ const create = async (req, res) => {
   try {
     req.body.userId = req.user._id;
     const budget = await Budget.create(req.body);
-    // budget._doc.userId = req.userId;
+    budget._doc.userId = req.user;
     res.status(201).json(budget);
   } catch (err) {
     res.status(500).json({ err: err.message });
