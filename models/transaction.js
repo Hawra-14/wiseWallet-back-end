@@ -18,10 +18,10 @@ const transactionSchema = new mongoose.Schema({
         enum: ['salary', 'gift', 'voucher', 'sideIncome', 'bonus', 'other'],
         default: 'other',
     },
-    month: {
-        type: String,
-        enum: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
-        required: true,
+    date: { 
+        type: Date, 
+        required: true, 
+        default: Date.now
     },
     isIncome: {
         type: Boolean,
